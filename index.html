@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C9 Chai Rush - Booth Blitz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a1e3c;color:white;text-align:center;padding:15px}
+h1{font-size:28px;margin:5px} h1 span{color:#00c2ff}
+p{opacity:.8;font-size:14px}
+#top{display:flex;justify-content:space-between;max-width:480px;margin:15px auto;background:#122f5c;padding:12px;border-radius:15px;font-weight:bold}
+#customer{background:white;color:#222;max-width:480px;margin:0 auto;padding:20px;border-radius:20px}
+#face{font-size:60px}
+#order{font-size:22px;font-weight:bold;margin:10px}
+#timerBar{height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
+#fill{height:100%;width:100%;background:#ff9800;transition:.3s}
+#chais{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:480px;margin:15px auto}
+button.chai{background:white;border:3px solid #ddd;border-radius:18px;padding:15px;font-size:18px;font-weight:bold;cursor:pointer}
+button.chai:hover{border-color:#00c2ff;transform:scale(1.03)}
+button.chai small{display:block;font-size:12px;color:#666;margin-top:4px}
+#msg{height:28px;font-weight:bold;color:#ffeb3b;font-size:18px}
+#start{background:#00c2ff;color:white;border:none;padding:15px 30px;font-size:20px;font-weight:bold;border-radius:50px;cursor:pointer;margin:10px}
+#result{display:none;background:white;color:#222;max-width:480px;margin:15px auto;padding:25px;border-radius:20px}
+#rank{font-size:32px;margin:10px}
+</style>
+</head>
+<body>
+<h1>☕ C9 <span>CHAI RUSH</span></h1>
+<p>Sylhet Cha Ghor x Cloud9 | Booth Blitz - 60 Sec!</p>
+
+<div id="top">
+<div>⏱️ <span id="time">60</span>s</div>
+<div>⭐ Score: <span id="score">0</span></div>
+<div>✅ Served: <span id="served">0</span></div>
+</div>
+
+<div id="customer">
+<div id="face">😋</div>
+<div id="order">Press START to play!</div>
+<div id="timerBar"><div id="fill"></div></div>
+<div id="msg"></div>
+</div>
+
+<div id="chais">
+<button class="chai" onclick="serve('Masala Chai')">☕ Masala Chai<small>Spicy & Strong</small></button>
+<button class="chai" onclick="serve('Milk Chai')">🥛 Milk Chai<small>Sweet & Creamy</small></button>
+<button class="chai" onclick="serve('Lemon Chai')">🍋 Lemon Chai<small>Fresh & Sour</small></button>
+<button class="chai" onclick="serve('Green Chai')">🍵 Green Chai<small>Light & Healthy</small></button>
+</div>
+
+<button id="start" onclick="startGame()">▶ START GAME</button>
+
+<div id="result">
+<h2>🎉 Game Over!</h2>
+<div id="rank"></div>
+<p>Final Score: <b id="finalScore"></b></p>
+<p>Served: <b id="finalServed"></b></p>
+<button id="start" onclick="startGame()">🔁 PLAY AGAIN</button>
+</div>
+
+<script>
+const chais=['Masala Chai','Milk Chai','Lemon Chai','Green Chai'];
+const faces=['😋','🤩','😍','😊','🥳','😃'];
+let current='',score=0,served=0,time=60,playing=false,timer;
+
+function newOrder(){
+  current=chais[Math.floor(Math.random()*chais.length)];
+  document.getElementById('order').innerText='I want '+current+'!';
+  document.getElementById('face').innerText=faces[Math.floor(Math.random()*faces.length)];
+}
+function startGame(){
+  score=0; served=0; time=60; playing=true;
+  document.getElementById('score').innerText=0;
+  document.getElementById('served').innerText=0;
+  document.getElementById('result').style.display='none';
+  document.getElementById('start').innerText='🔄 RESTART';
+  newOrder();
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    time--;
+    document.getElementById('time').innerText=time;
+    document.getElementById('fill').style.width=(time/60*100)+'%';
+    if(time<=0){ endGame(); }
+  },1000);
+}
+function serve(choice){
+  if(!playing) return;
+  if(choice===current){
+    score+=100; served++;
+    document.getElementById('msg').innerText='✅ Correct! +100';
+    document.getElementById('msg').style.color='#4caf50';
+  }else{
+    score=Math.max(0,score-50);
+    document.getElementById('msg').innerText='❌ Spill! -50';
+    document.getElementById('msg').style.color='#ff5252';
+  }
+  document.getElementById('score').innerText=score;
+  document.getElementById('served').innerText=served;
+  newOrder();
+}
+function endGame(){
+  clearInterval(timer); playing=false;
+  document.getElementById('finalScore').innerText=score;
+  document.getElementById('finalServed').innerText=served;
+  let rank='🥉 Bronze - Booth Beginner';
+  if(score>=800) rank='🏆 Cloud9 Champion!';
+  else if(score>=500) rank='🥇 Gold - Chai Master!';
+  else if(score>=300) rank='🥈 Silver - Chai Star!';
+  document.getElementById('rank').innerText=rank;
+  document.getElementById('result').style.display='block';
+  document.getElementById('order').innerText='Thanks for playing!';
+}
+</script>
+</body>
+</html>
