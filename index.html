@@ -1,56 +1,69 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C9 CHAI RUSH - Sylhet Cha Ghor</title>
+<title>C9 CHAI RUSH V3 - Sylhet Cha Ghor</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:linear-gradient(180deg,#0a2e1f 0%,#0d4d2e 40%,#1a7a4a 100%);min-height:100vh;color:#fff;padding:12px;padding-bottom:30px;overflow-x:hidden}
-.top{text-align:center}
-.top h1{font-size:34px;letter-spacing:1px;text-shadow:0 3px 0 #000} .top h1 span{color:#00cfff}
-.top p{opacity:.9;font-size:14px;margin:4px 0 10px}
-.bar{display:flex;justify-content:space-between;background:rgba(0,0,0,.45);border:2px solid #00cfff;border-radius:20px;padding:10px 12px;font-weight:900;font-size:16px}
-.customer{background:#fff;color:#111;border-radius:24px;padding:18px 14px;text-align:center;margin:14px 0;box-shadow:0 10px 25px rgba(0,0,0,.4);position:relative;overflow:hidden}
-.customer:before{content:"🍃 🍃 🍃";position:absolute;top:6px;left:10px;opacity:.4}
-.face{font-size:72px;animation:bounce 1s infinite}
-@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.steam{font-size:28px;animation:steam 1.2s infinite}
-@keyframes steam{0%{opacity:.2;transform:translateY(4px)}50%{opacity:1}100%{opacity:.2;transform:translateY(-4px)}}
-.want{font-size:26px;font-weight:900;margin:6px 0}
-.mood{font-size:14px;color:#666}
-.progress{height:14px;background:#eee;border-radius:20px;overflow:hidden;margin-top:10px}
-#fill{height:100%;width:100%;background:linear-gradient(90deg,#ff9900,#ff3300);transition:width .3s}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button.chai{background:#fff;border:3px solid transparent;border-radius:20px;padding:16px 8px;cursor:pointer;font-size:19px;font-weight:900;color:#111;box-shadow:0 6px 0 #ccc;transition:.1s}
-button.chai:active{transform:translateY(4px);box-shadow:0 2px 0 #ccc}
-button.chai small{display:block;font-size:12px;color:#777;margin-top:4px}
-button.chai.correct{border-color:#00c853;background:#e8ffe9}
-button.chai.wrong{border-color:#ff1744;background:#ffe8e8}
-.combo{text-align:center;font-size:20px;font-weight:900;color:#ffeb3b;margin:10px 0;min-height:26px}
-.leader{background:rgba(255,255,255,.15);border-radius:16px;padding:12px;margin-top:14px}
-.leader h3{font-size:16px;margin-bottom:6px} .leader div{font-size:14px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.3)}
-.restart{display:block;margin:16px auto 0;background:#00cfff;border:none;padding:14px 32px;border-radius:30px;font-size:20px;font-weight:900;color:#fff;cursor:pointer}
-.footer{text-align:center;font-size:12px;opacity:.8;margin-top:10px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0b1e13;min-height:100vh;color:#fff;padding:12px 12px 40px;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#1e7a4a 0%,transparent 40%),radial-gradient(circle at 85% 20%,#00cfff 0%,transparent 35%),linear-gradient(180deg,#0b3d26,#071a10);z-index:-1}
+.leaf{position:fixed;top:-20px;font-size:22px;animation:fall linear infinite;opacity:.7;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.top{text-align:center;position:relative;z-index:2}
+.logo{background:#fff;color:#111;display:inline-block;padding:6px 14px;border-radius:30px;font-weight:900;font-size:13px;letter-spacing:1px}
+.top h1{font-size:38px;line-height:1;margin:10px 0 4px;text-shadow:0 4px 0 rgba(0,0,0,.5)} .top h1 span{color:#00d9ff;text-shadow:0 0 18px #00d9ff}
+.top p{font-size:13px;opacity:.95;background:rgba(0,0,0,.35);display:inline-block;padding:6px 12px;border-radius:20px}
+.bar{display:flex;gap:8px;margin:14px 0;position:relative;z-index:2}
+.card{flex:1;background:rgba(255,255,255,.95);color:#111;border-radius:18px;padding:10px 6px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card b{font-size:22px;display:block}
+.card small{font-size:11px;color:#777}
+.shop{background:linear-gradient(180deg,#fff8e1,#fff);color:#111;border-radius:28px;padding:16px 14px 14px;text-align:center;position:relative;z-index:2;box-shadow:0 15px 35px rgba(0,0,0,.45);border:4px solid #ffaa00}
+.shop-top{font-size:11px;font-weight:900;letter-spacing:2px;color:#b36b00}
+.table{width:90%;height:10px;background:#8d5a2b;border-radius:20px;margin:8px auto}
+.face{font-size:78px;line-height:1;animation:bob 1s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.want{font-size:25px;font-weight:900;margin:6px 0 2px}
+.want span{background:#fff3cd;padding:2px 10px;border-radius:20px;border:2px dashed #ffaa00}
+.mood{font-size:13px;color:#666;min-height:18px}
+.cup{font-size:52px;margin:4px 0}
+.steam{font-size:20px}
+.progress{height:16px;background:#eee;border-radius:20px;overflow:hidden;margin-top:10px;border:2px solid #ddd}
+#fill{height:100%;width:100%;background:linear-gradient(90deg,#00c853,#ffcc00,#ff1744);transition:width .3s}
+.combo{text-align:center;font-size:22px;font-weight:900;color:#ffeb3b;text-shadow:0 2px 0 #000;margin:12px 0;min-height:28px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:2}
+button.chai{background:#fff;border:none;border-radius:22px;padding:16px 8px;cursor:pointer;box-shadow:0 8px 0 #d1d1d1;transition:.1s;position:relative;overflow:hidden}
+button.chai:active{transform:translateY(5px);box-shadow:0 2px 0 #d1d1d1}
+button.chai .big{font-size:42px;display:block}
+button.chai b{font-size:17px;color:#111}
+button.chai small{display:block;font-size:11px;color:#777;margin-top:2px}
+button.chai.correct{background:#c8ffd4;box-shadow:0 8px 0 #00c853}
+button.chai.wrong{background:#ffd1d1;box-shadow:0 8px 0 #ff1744}
+.leader{background:rgba(255,255,255,.12);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:14px;margin-top:16px;position:relative;z-index:2}
+.leader h3{font-size:15px;margin-bottom:6px}
+.leader div{font-size:14px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.3);display:flex;justify-content:space-between}
+.restart{display:block;margin:18px auto 0;background:linear-gradient(90deg,#00cfff,#0088ff);border:none;padding:16px 36px;border-radius:40px;font-size:20px;font-weight:900;color:#fff;box-shadow:0 8px 20px rgba(0,200,255,.5)}
+.footer{text-align:center;font-size:11px;opacity:.8;margin-top:12px;line-height:1.6}
 </style></head>
 <body>
-<div class="top"><h1>☕ C9 <span>CHAI RUSH</span></h1><p>🌿 Sylhet Cha Ghor x Cloud9 | Booth Blitz - 60 Sec! 🇧🇩</p></div>
-<div class="bar"><span>⏱️ <b id="time">60s</b></span><span>⭐ Score: <b id="score">0</b></span><span>✅ Served: <b id="served">0</b></span></div>
-<div class="customer"><div class="steam">♨️ ♨️ ♨️</div><div class="face" id="face">😊</div><div class="want" id="want">I want Masala Chai!</div><div class="mood" id="mood">Customer is waiting... Hurry!</div><div class="progress"><div id="fill"></div></div></div>
+<span class="leaf" style="left:5%;animation-duration:7s">🍃</span><span class="leaf" style="left:45%;animation-duration:9s">🍃</span><span class="leaf" style="left:85%;animation-duration:6s">🍃</span>
+<div class="top"><div class="logo">☁️ CLOUD9 x SYLHET 🇧🇩</div><h1>☕ C9 <span>CHAI RUSH</span></h1><p>🌿 Fenchuganj Cha Ghor | 60 Sec Booth Blitz</p></div>
+<div class="bar"><div class="card"><small>⏱️ TIME</small><b id="time">60s</b></div><div class="card"><small>⭐ SCORE</small><b id="score">0</b></div><div class="card"><small>✅ SERVED</small><b id="served">0</b></div></div>
+<div class="shop"><div class="shop-top">✦ SYLHET CHA GHOR ✦</div><div class="face" id="face">😊</div><div class="want" id="want">I want <span>Masala Chai!</span></div><div class="mood" id="mood">Customer is waiting... Hurry bhai!</div><div class="cup"><span class="steam">♨️</span> ☕ <span class="steam">♨️</span></div><div class="table"></div><div class="progress"><div id="fill"></div></div></div>
 <div class="combo" id="combo"></div>
 <div class="grid">
-<button class="chai" onclick="serve('Masala Chai',this)">☕ Masala Chai<small>Spicy & Strong</small></button>
-<button class="chai" onclick="serve('Milk Chai',this)">🥛 Milk Chai<small>Sweet & Creamy</small></button>
-<button class="chai" onclick="serve('Lemon Chai',this)">🍋 Lemon Chai<small>Fresh & Sour</small></button>
-<button class="chai" onclick="serve('Green Chai',this)">🍵 Green Chai<small>Light & Healthy</small></button>
+<button class="chai" onclick="serve('Masala Chai',this)"><span class="big">☕</span><b>Masala Chai</b><small>🔥 Spicy • Strong • Best Seller</small></button>
+<button class="chai" onclick="serve('Milk Chai',this)"><span class="big">🥛</span><b>Milk Chai</b><small>🍯 Sweet • Creamy • Soft</small></button>
+<button class="chai" onclick="serve('Lemon Chai',this)"><span class="big">🍋</span><b>Lemon Chai</b><small>🍋 Fresh • Sour • Cool</small></button>
+<button class="chai" onclick="serve('Green Chai',this)"><span class="big">🍵</span><b>Green Chai</b><small>🍃 Light • Healthy • Garden</small></button>
 </div>
-<div class="leader"><h3>🏆 LEADERBOARD - FENCHUGANJ</h3><div>1. 🥇 YOU - <b id="youScore">0</b> pts</div><div>2. 🥈 C9FAN - 980 pts</div><div>3. 🥉 PRO - 760 pts</div><div>4. SYLHET - 540 pts</div></div>
-<button class="restart" onclick="startGame()">🔄 RESTART</button>
-<div class="footer">Made with ❤️ by MD SAMIM UDDIN | SHTV24 NEWS | Fenchuganj, Sylhet</div>
+<div class="leader"><h3>🏆 LEADERBOARD - FENCHUGANJ</h3><div><span>1. 🥇 YOU</span><b id="youScore">0 pts</b></div><div><span>2. 🥈 C9FAN</span><b>980 pts</b></div><div><span>3. 🥉 PRO</span><b>760 pts</b></div><div><span>4. SYLHET</span><b>540 pts</b></div></div>
+<button class="restart" onclick="startGame()">🔄 PLAY AGAIN</button>
+<div class="footer">Made with ❤️ by MD SAMIM UDDIN<br>SHTV24 NEWS | Fenchuganj, Sylhet | One Man, One Phone, One AI</div>
 <script>
 let chais=['Masala Chai','Milk Chai','Lemon Chai','Green Chai'];
-let faces=['😊','😍','🤩','😋','🥰'];
+let faces=['😊','😍','🤩','😋','🥰','😎'];
 let want='',score=0,served=0,combo=0,time=60,timer=null,playing=false;
-function beep(f){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),120);}catch(e){}}
-function newCustomer(){want=chais[Math.floor(Math.random()*chais.length)];document.getElementById('want').textContent='I want '+want+'!';document.getElementById('face').textContent=faces[Math.floor(Math.random()*faces.length)];document.getElementById('mood').textContent='Customer is waiting... Hurry!';document.getElementById('fill').style.width='100%';}
-function serve(choice,btn){if(!playing) startGame(); if(choice===want){score+=10+combo*5;served++;combo++;document.getElementById('face').textContent='😍';document.getElementById('mood').textContent='WOW! Perfect Chai! Thank you!';btn.classList.add('correct');beep(880);if(combo>=3) document.getElementById('combo').textContent='🔥 COMBO x'+combo+'! +'+(combo*5)+' Bonus!';}else{score=Math.max(0,score-5);combo=0;document.getElementById('face').textContent='😡';document.getElementById('mood').textContent='Wrong Chai! I wanted '+want;btn.classList.add('wrong');beep(180);document.getElementById('combo').textContent='';}document.getElementById('score').textContent=score;document.getElementById('served').textContent=served;document.getElementById('youScore').textContent=score;setTimeout(()=>{btn.classList.remove('correct','wrong');if(playing) newCustomer();},500);}
-function startGame(){score=0;served=0;combo=0;time=60;playing=true;document.getElementById('score').textContent=0;document.getElementById('served').textContent=0;document.getElementById('youScore').textContent=0;document.getElementById('combo').textContent='';newCustomer();clearInterval(timer);timer=setInterval(()=>{time--;document.getElementById('time').textContent=time+'s';document.getElementById('fill').style.width=(time/60*100)+'%';if(time<=0){clearInterval(timer);playing=false;document.getElementById('face').textContent='🎉';document.getElementById('want').textContent='GAME OVER! Score: '+score;document.getElementById('mood').textContent='Amazing! Share your score!';beep(1200);}},1000);}
+function beep(f){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=f;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),130);}catch(e){}}
+function newCustomer(){want=chais[Math.floor(Math.random()*chais.length)];document.getElementById('want').innerHTML='I want <span>'+want+'!</span>';document.getElementById('face').textContent=faces[Math.floor(Math.random()*faces.length)];document.getElementById('mood').textContent='Customer is waiting... Hurry bhai!';document.getElementById('fill').style.width='100%';}
+function serve(choice,btn){if(!playing) startGame(); if(choice===want){score+=10+combo*5;served++;combo++;document.getElementById('face').textContent='😍';document.getElementById('mood').textContent='WOW! Perfect Chai! Dhonnobad bhai!';btn.classList.add('correct');beep(880);if(combo>=2) document.getElementById('combo').textContent='🔥 COMBO x'+combo+'! +'+(combo*5)+' Bonus!';}else{score=Math.max(0,score-5);combo=0;document.getElementById('face').textContent='😡';document.getElementById('mood').textContent='Wrong! I wanted '+want+'!';btn.classList.add('wrong');beep(180);document.getElementById('combo').textContent='';}document.getElementById('score').textContent=score;document.getElementById('served').textContent=served;document.getElementById('youScore').textContent=score+' pts';setTimeout(()=>{btn.classList.remove('correct','wrong');if(playing) newCustomer();},450);}
+function startGame(){score=0;served=0;combo=0;time=60;playing=true;document.getElementById('score').textContent=0;document.getElementById('served').textContent=0;document.getElementById('youScore').textContent='0 pts';document.getElementById('combo').textContent='';newCustomer();clearInterval(timer);timer=setInterval(()=>{time--;document.getElementById('time').textContent=time+'s';document.getElementById('fill').style.width=(time/60*100)+'%';if(time<=0){clearInterval(timer);playing=false;document.getElementById('face').textContent='🎉';document.getElementById('want').innerHTML='GAME OVER! Score: <span>'+score+'</span>';document.getElementById('mood').textContent='Amazing! Screenshot niye share koro!';beep(1200);}},1000);}
 newCustomer();
 </script></body></html>
